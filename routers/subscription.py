@@ -28,6 +28,7 @@ from methods.manager_users import (
     get_link_subscription
 )
 from methods.announce import Annonce
+from methods.incy_routing import getIncyRoutingHeader
 from methods.xray_subscription import build_subscription_payload
 
 from connect import logging
@@ -157,6 +158,7 @@ def _() -> Response:
         "profile-web-page-url": f"https://{conf['BaseConfig'].get('host')}/sub/home?token={raw_jwt}",
         "profile-title": "base64:0JLRi9Cz0L7QtNC90YvQuSBWUE4=",
         "announce": Annonce.get_header_value(),
+        "routing": getIncyRoutingHeader(),
         "Cache-Control": "private, max-age=60",
     }
     subscription_body = build_subscription_payload(subscription_rows)
